@@ -39,7 +39,8 @@ export default function Home() {
         <div className="mb-6">
           <button
             onClick={handleNewChatClick}
-            className="flex items-center justify-center w-full px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-medium transition-colors"
+            className="flex items-center justify-center w-full px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-medium transition-colors
+            focus:outline-none focus:ring-2 focus:ring-blue-300" // 添加焦点状态
           >
             <span className="mr-2 text-xl">+</span> 新聊天
           </button>
@@ -52,11 +53,12 @@ export default function Home() {
             <li className="mb-1">
               <button
                 onClick={() => handleModelSelect("Gemini Pro")}
-                className={`w-full text-left px-3 py-2 rounded-md ${
-                  activeModel === "Gemini Pro"
-                    ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300"
+                className={`w-full text-left px-3 py-2 rounded-md transition-colors
+                  ${activeModel === "Gemini Pro"
+                    ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800" // 为激活状态添加hover
                     : "hover:bg-gray-100 dark:hover:bg-zinc-700"
-                }`}
+                  } focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-600` // 添加焦点状态
+                }
               >
                 Gemini Pro
               </button>
@@ -64,11 +66,12 @@ export default function Home() {
             <li className="mb-1">
               <button
                 onClick={() => handleModelSelect("Gemini Advanced")}
-                className={`w-full text-left px-3 py-2 rounded-md ${
-                  activeModel === "Gemini Advanced"
-                    ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300"
+                className={`w-full text-left px-3 py-2 rounded-md transition-colors
+                  ${activeModel === "Gemini Advanced"
+                    ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800" // 为激活状态添加hover
                     : "hover:bg-gray-100 dark:hover:bg-zinc-700"
-                }`}
+                  } focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-600` // 添加焦点状态
+                }
               >
                 Gemini Advanced
               </button>
@@ -90,7 +93,8 @@ export default function Home() {
           {/* 头部动作按钮（占位符） */}
           <button
             onClick={() => alert("Header action clicked! (e.g., Share, Settings)")}
-            className="text-gray-500 hover:text-gray-700 dark:text-zinc-400 dark:hover:text-zinc-200 text-2xl font-bold"
+            className="text-gray-500 hover:text-gray-700 dark:text-zinc-400 dark:hover:text-zinc-200 text-2xl font-bold
+            focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-zinc-600" // 添加焦点状态
           >
             ...
           </button>
@@ -109,7 +113,7 @@ export default function Home() {
         {/* 输入区域 */}
         <footer className="relative bg-white dark:bg-zinc-800 p-4 rounded-lg shadow-lg">
           <textarea
-            className="w-full p-3 pr-10 border border-gray-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-zinc-900 dark:text-white resize-none"
+            className="w-full p-3 pr-10 border-2 border-gray-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-zinc-900 dark:text-white resize-none" // 边框增加为2px
             rows={3}
             placeholder={`向 ${activeModel} 发送消息...`}
             value={inputValue}
@@ -117,7 +121,8 @@ export default function Home() {
           ></textarea>
           <button
             onClick={handleSendMessage}
-            className="absolute bottom-6 right-6 p-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white transition-colors flex items-center justify-center"
+            className="absolute bottom-6 right-6 p-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white transition-colors flex items-center justify-center
+            focus:outline-none focus:ring-2 focus:ring-blue-300" // 添加焦点状态
           >
             {/* 简单的发送图标或文本 */}
             发送
