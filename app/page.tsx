@@ -49,7 +49,8 @@ export default function Home() {
 
         {/* 模型选择区域 */}
         <nav className="flex-1 overflow-y-auto">
-          <h2 className="text-sm font-semibold text-gray-500 dark:text-zinc-400 mb-2 uppercase">模型</h2>
+          {/* 1. “模型”标签加粗并加深颜色 */}
+          <h2 className="text-sm font-bold text-gray-700 dark:text-zinc-300 mb-2 uppercase">模型</h2>
           <ul>
             <li className="mb-1">
               <button
@@ -66,17 +67,23 @@ export default function Home() {
               </button>
             </li>
             <li className="mb-1">
+              {/* 2. 为“Gemini Advanced”添加明确的视觉提示（升级徽章） */}
               <button
                 onClick={() => handleModelSelect("Gemini Advanced")}
                 // 提升选中项背景和文字的对比度/饱和度
-                className={`w-full text-left px-3 py-2 rounded-md transition-colors
+                className={`w-full text-left px-3 py-2 rounded-md transition-colors flex items-center justify-between
                   ${activeModel === "Gemini Advanced"
                     ? "bg-blue-200 text-blue-800 dark:bg-blue-800 dark:text-blue-200 hover:bg-blue-300 dark:hover:bg-blue-700" // 为激活状态添加hover
                     : "hover:bg-gray-100 dark:hover:bg-zinc-700"
                   } focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-600`
                 }
               >
-                Gemini Advanced
+                <span>Gemini Advanced</span>
+                {activeModel !== "Gemini Advanced" && (
+                  <span className="ml-2 px-2 py-0.5 text-xs font-medium bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full">
+                    升级
+                  </span>
+                )}
               </button>
             </li>
           </ul>
@@ -94,7 +101,7 @@ export default function Home() {
         <header className="flex items-center justify-between pb-4 border-b border-gray-200 dark:border-zinc-700 mb-4">
           <h1 className="text-xl font-semibold">新聊天 ({activeModel})</h1>
           {/* 头部动作按钮（占位符） */}
-          {/* 为三点菜单增加轻微的悬停效果和点击区域提示 */}
+          {/* 5. 顶部右侧三点菜单已具有清晰的悬停和点击反馈，保持不变 */}
           <button
             onClick={() => alert("Header action clicked! (e.g., Share, Settings)")}
             className="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:text-zinc-400 dark:hover:text-zinc-200 text-2xl font-bold
@@ -105,8 +112,10 @@ export default function Home() {
         </header>
 
         {/* 聊天记录显示区域 */}
-        <section className="flex-1 overflow-y-auto p-4 bg-white dark:bg-zinc-800 rounded-lg shadow-inner mb-4">
+        {/* 3. 为上方区域（聊天记录）添加更清晰的边框，并移除shadow-inner */}
+        <section className="flex-1 overflow-y-auto p-4 bg-white dark:bg-zinc-800 rounded-lg border border-gray-200 dark:border-zinc-700 mb-4">
           {/* 聊天消息占位符 */}
+          {/* 6. 文本占位符“开始对话...”已包含省略号，保持一致 */}
           <p className="text-gray-500 dark:text-zinc-400 text-center mt-20">
             与 {activeModel} 开始对话...
             <br />
@@ -115,20 +124,22 @@ export default function Home() {
         </section>
 
         {/* 输入区域 */}
-        {/* 降低底部输入区阴影强度 */}
-        <footer className="relative bg-white dark:bg-zinc-800 p-4 rounded-lg shadow">
+        {/* 3. 增强底部输入区阴影 */}
+        <footer className="relative bg-white dark:bg-zinc-800 p-4 rounded-lg shadow-md">
           <textarea
-            // 调整输入框边框颜色，使其更轻盈
-            className="w-full p-3 pr-10 border-2 border-gray-200 dark:border-zinc-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-zinc-900 dark:text-white resize-none"
+            // 3. 为输入框添加轻微阴影，使边界更清晰
+            className="w-full p-3 pr-10 border-2 border-gray-200 dark:border-zinc-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-zinc-900 dark:text-white resize-none shadow-sm"
             rows={3}
+            // 6. 文本占位符“发送消息...”已包含省略号，保持一致
             placeholder={`向 ${activeModel} 发送消息...`}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
           ></textarea>
+          {/* 4. 为发送按钮添加悬停阴影效果 */}
           <button
             onClick={handleSendMessage}
             className="absolute bottom-6 right-6 p-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white transition-colors flex items-center justify-center
-            focus:outline-none focus:ring-2 focus:ring-blue-300"
+            focus:outline-none focus:ring-2 focus:ring-blue-300 shadow-md hover:shadow-lg"
           >
             {/* 简单的发送图标或文本 */}
             发送
