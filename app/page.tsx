@@ -2,7 +2,8 @@ import Image from "next/image"; // Keep Image import for now, though not used in
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-black text-white font-sans">
+    // 修改背景颜色，从纯黑色改为深紫色到深靛蓝的渐变，以增加色彩，更符合苹果官网的风格。
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-purple-950 to-indigo-950 text-white font-sans">
       <main className="flex flex-col items-center justify-center h-screen w-full px-4 text-center">
         <p className="text-xl text-zinc-400 mb-2">Introducing</p>
         <h1 className="text-7xl md:text-8xl font-bold tracking-tighter mb-4">
